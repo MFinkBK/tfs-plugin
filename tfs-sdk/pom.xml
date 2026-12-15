@@ -90,6 +90,10 @@
                   <pattern>org.apache.commons.io</pattern>
                   <shadedPattern>${shaded.prefix}.org.apache.commons.io</shadedPattern>
                 </relocation>
+                <relocation>
+                  <pattern>org.apache.commons.codec</pattern>
+                  <shadedPattern>${shaded.prefix}.org.apache.commons.codec</shadedPattern>
+                </relocation>
               </relocations>
               <transformers>
                 <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
