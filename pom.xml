@@ -13,8 +13,10 @@
   <version>${revision}${sha1}${changelist}</version>
   <properties>
     <revision>6.0.1</revision>
+    <!-- optional build identifier, e.g. -Dsha1=-$(git rev-parse --short HEAD); empty by default -->
+    <sha1/>
     <changelist>-bittner-krull</changelist>
-    <!-- Version is required to be compatible with current Pipeline plugin dependencies -->
+    <!-- minimum Jenkins version; must match the line of the Jenkins BOM below (bom-2.568.x) -->
     <jenkins.version>2.568.1</jenkins.version>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -73,8 +75,9 @@
   </developers>
 
   <scm>
-    <connection>scm:git:https://github.com/jenkinsci/tfs-plugin.git</connection>
-    <developerConnection>scm:git:https://github.com/jenkinsci/tfs-plugin.git</developerConnection>
+    <connection>scm:git:https://github.com/MFinkBK/tfs-plugin.git</connection>
+    <developerConnection>scm:git:https://github.com/MFinkBK/tfs-plugin.git</developerConnection>
+    <url>https://github.com/MFinkBK/tfs-plugin</url>
     <tag>HEAD</tag>
   </scm>
 
