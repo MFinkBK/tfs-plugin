@@ -35,6 +35,7 @@ import jenkins.model.Jenkins;
 import org.apache.commons.lang.StringUtils;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.QueryParameter;
+import org.kohsuke.stapler.verb.POST;
 
 import java.io.IOException;
 import java.net.URI;
@@ -117,9 +118,13 @@ public class TeamCollectionConfiguration extends AbstractDescribableImpl<TeamCol
         }
 
         @SuppressWarnings("unused")
+        @POST
         public FormValidation doTestCredentials(
                 @QueryParameter final String collectionUrl,
                 @QueryParameter final String credentialsId) {
+            // SECURITY-2283 / CVE-2021-21637, CVE-2021-21638: this connects to a user-specified URL
+            // with stored credentials, so only administrators may call it, and only via POST (CSRF).
+            Jenkins.get().checkPermission(Jenkins.ADMINISTER);
 
             final String errorTemplate = "Error: %s";
 
