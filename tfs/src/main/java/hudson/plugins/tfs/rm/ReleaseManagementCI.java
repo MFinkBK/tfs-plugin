@@ -22,7 +22,9 @@ import org.apache.commons.lang.StringUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.kohsuke.stapler.AncestorInPath;
+import jenkins.model.Jenkins;
 import org.kohsuke.stapler.DataBoundConstructor;
+import org.kohsuke.stapler.verb.POST;
 import java.io.IOException;
 import java.io.Serializable;
 import java.net.URI;
@@ -303,10 +305,24 @@ public class ReleaseManagementCI extends Notifier implements Serializable {
             return "Trigger release in Azure Devops Server/Services";
         }
 
+        /**
+         * Only users who may configure the job (or administrators, outside of a job) may list
+         * credentials or let the plugin connect to a server with them (SECURITY-2283).
+         */
+        private static boolean canConfigure(final Item owner) {
+            return owner != null
+                    ? owner.hasPermission(Item.CONFIGURE)
+                    : Jenkins.get().hasPermission(Jenkins.ADMINISTER);
+        }
+
+        @POST
         public ListBoxModel doFillCredentialsIdItems(@AncestorInPath Item owner,
                                                      @QueryParameter String collectionUrl) {
             StandardListBoxModel listBoxModel = new StandardListBoxModel();
             listBoxModel.withEmptySelection();
+            if (!canConfigure(owner)) {
+                return listBoxModel;
+            }
             String hostName = null;
             try {
                 final URI uri = new URI(collectionUrl);
@@ -318,10 +334,15 @@ public class ReleaseManagementCI extends Notifier implements Serializable {
             return listBoxModel;
         }
 
-        public ListBoxModel doFillProjectNameItems(@QueryParameter String collectionUrl,
+        @POST
+        public ListBoxModel doFillProjectNameItems(@AncestorInPath Item owner,
+                                                   @QueryParameter String collectionUrl,
                                                    @QueryParameter String credentialsId) {
             StandardListBoxModel listBoxModel = new StandardListBoxModel();
             listBoxModel.withEmptySelection();
+            if (!canConfigure(owner)) {
+                return listBoxModel;
+            }
 
             if (StringUtils.isBlank(collectionUrl) || StringUtils.isBlank(credentialsId)) {
                 return listBoxModel;
@@ -355,11 +376,16 @@ public class ReleaseManagementCI extends Notifier implements Serializable {
             return listBoxModel;
         }
 
-        public ListBoxModel doFillReleaseDefinitionNameItems(@QueryParameter String collectionUrl,
+        @POST
+        public ListBoxModel doFillReleaseDefinitionNameItems(@AncestorInPath Item owner,
+                                                             @QueryParameter String collectionUrl,
                                                              @QueryParameter String credentialsId,
                                                              @QueryParameter String projectName) {
             StandardListBoxModel listBoxModel = new StandardListBoxModel();
             listBoxModel.withEmptySelection();
+            if (!canConfigure(owner)) {
+                return listBoxModel;
+            }
 
             if (StringUtils.isBlank(collectionUrl)
                     || StringUtils.isBlank(credentialsId)
