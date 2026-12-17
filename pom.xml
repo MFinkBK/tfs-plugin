@@ -13,7 +13,7 @@
   <version>${revision}${sha1}${changelist}</version>
   <properties>
     <revision>6.0.1</revision>
-    <!-- optional build identifier, e.g. -Dsha1=-$(git rev-parse --short HEAD); empty by default -->
+    <!-- optional build identifier, e.g. -Dsha1=-$(git rev-parse &#45;&#45;short HEAD); empty by default -->
     <sha1/>
     <changelist>-bittner-krull</changelist>
     <!-- minimum Jenkins version; must match the line of the Jenkins BOM below (bom-2.568.x) -->
@@ -161,6 +161,6 @@
          <version>3.2</version>
        </dependency>
      </dependencies>
-</project>  
-  
+</project>
+
 
